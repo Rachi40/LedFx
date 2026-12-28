@@ -3,6 +3,7 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import type { Virtual } from '$lib/api/types';
 	import AllLights from '$lib/components/all-lights.svelte';
+	import ByItself from '$lib/components/by-itself.svelte';
 	import EmptyState from '$lib/components/empty-state.svelte';
 	import FirstQuestions from '$lib/components/first-questions.svelte';
 	import FirstSteps from '$lib/components/first-steps.svelte';
@@ -18,18 +19,27 @@
 	import { keepFocus } from '$lib/focus';
 	import { m } from '$lib/paraglide/messages.js';
 	import { href } from '$lib/router.svelte';
-	import { byName } from '$lib/text';
+	import { byName, keptOrder } from '$lib/text';
 	import { useLedFx } from '$lib/state/ledfx.svelte';
 	import { preferences } from '$lib/state/preferences.svelte';
 
 	const ledfx = useLedFx();
 	let saving = $state(false);
 	let making = $state(false);
-	const lights = $derived(ledfx.lights.toSorted(byName));
+	const inOrder = keptOrder<Virtual>();
+	const lights = $derived(inOrder(ledfx.lights));
 	const helpers = $derived(
 		ledfx.virtuals.filter(({ blender_helper }) => blender_helper).toSorted(byName)
 	);
 	const on = $derived(lights.filter((light) => light.active).length);
+	/** Why the lights don't show what the previews do. */
+	const whyStill = $derived.by(() => {
+		if (ledfx.paused) return m.lights_not_sending();
+		const silence = ledfx.system?.silence_scene;
+		if (silence?.lights_let_go) return m.lights_let_go();
+		// LedFx has taken the effects off the lights meanwhile.
+		if (silence?.state === 'silence_active') return m.lights_silence();
+	});
 </script>
 
 {#snippet cards(some: Virtual[])}
@@ -48,8 +58,13 @@
 		<PaletteIcon />{m.page_colors()}
 	</Button>
 	<!-- A scene keeps the helpers too. -->
-	{#if ledfx.virtuals.some(({ active }) => active)}
-		<Button variant="outline" size="lg" onclick={() => (saving = true)}>
+	{#if ledfx.virtuals.length > 0}
+		<Button
+			variant="outline"
+			size="lg"
+			disabled={!ledfx.virtuals.some(({ active }) => active)}
+			onclick={() => (saving = true)}
+		>
 			{m.shared_save_scene()}
 		</Button>
 	{/if}
@@ -65,18 +80,15 @@
 
 {#if ledfx.virtuals.length > 0}
 	<Player />
-	{#if ledfx.paused}
-		<p role="status" class="mb-4 text-sm text-muted-foreground">
-			{m.lights_not_sending()}
-			<a href={href({ name: 'settings' })} class="text-link">{m.page_settings()}</a>
+	<!-- No message says it: it can come with each pause of the music. -->
+	<ByItself when={!!whyStill}>
+		<p class="mb-4 text-sm text-muted-foreground">
+			{whyStill}
+			{#if ledfx.paused}
+				<a href={href({ name: 'settings' })} class="text-link">{m.page_settings()}</a>
+			{/if}
 		</p>
-	{:else if ledfx.system?.silence_scene?.lights_let_go}
-		<!-- The previews go on: they show what runs, not what is lit. -->
-		<p role="status" class="mb-4 text-sm text-muted-foreground">{m.lights_let_go()}</p>
-	{:else if ledfx.system?.silence_scene?.state === 'silence_active'}
-		<!-- LedFx has taken the effects off the lights meanwhile. -->
-		<p role="status" class="mb-4 text-sm text-muted-foreground">{m.lights_silence()}</p>
-	{/if}
+	</ByItself>
 	<AllLights />
 	{@render cards(lights)}
 	{#if helpers.length > 0}
