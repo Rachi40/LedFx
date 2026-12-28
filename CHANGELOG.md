@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.1.0](https://github.com/LedFx/LedFx/compare/v3.0.0...v3.1.0) (2026-12-28)
+
+
+### Features
+
+* **ui:** say when a WLED's Wi-Fi sleeps and it falls behind ([#3751](https://github.com/LedFx/LedFx/issues/3751)) ([7c7d0eb](https://github.com/LedFx/LedFx/commit/7c7d0ebc53c1bf1d423f3365092c56306465cb3d))
+
+
+### Bug Fixes
+
+* **audio:** let effects rest with the beat when the music stops ([#3745](https://github.com/LedFx/LedFx/issues/3745)) ([28c42e7](https://github.com/LedFx/LedFx/commit/28c42e795dcc25b3c93e553b20d9491e50916c87))
+* **core:** end LedFx when it fails to start beside its tray icon ([#3710](https://github.com/LedFx/LedFx/issues/3710)) ([c403780](https://github.com/LedFx/LedFx/commit/c403780dc5256473ac7143f56986aa30f0858b7f))
+* **effects:** keep drawing while a change of the settings clears the gradient ([#3718](https://github.com/LedFx/LedFx/issues/3718)) ([3c2d494](https://github.com/LedFx/LedFx/commit/3c2d49426b6e13508538da5f2cca7677c20efe18))
+* free the memory of replaced effects and removed lights at once ([#3717](https://github.com/LedFx/LedFx/issues/3717)) ([1898265](https://github.com/LedFx/LedFx/commit/1898265de60914eebf2423b36577dd5161129120))
+* **mqtt:** keep the name of the broker's thread to a plain address ([#3699](https://github.com/LedFx/LedFx/issues/3699)) ([af34f93](https://github.com/LedFx/LedFx/commit/af34f93c59412bc1d1a2caac41c7e84720300efe))
+* **wled:** ask a WLED for its numbers every ten seconds, and never show more frames than LedFx sends ([#3747](https://github.com/LedFx/LedFx/issues/3747)) ([dc1d49c](https://github.com/LedFx/LedFx/commit/dc1d49c5121b1696f200fb779cc1c575657d708f))
+
+
+### Performance Improvements
+
+* **effects:** draw large lights with a blur faster on every computer ([#3716](https://github.com/LedFx/LedFx/issues/3716)) ([24786b6](https://github.com/LedFx/LedFx/commit/24786b6805fd41290dd1b1bc852949573b29f967))
+
+
+### Documentation
+
+* add 2.2.1 to the changelog ([#3703](https://github.com/LedFx/LedFx/issues/3703)) ([ca9708a](https://github.com/LedFx/LedFx/commit/ca9708af4e7324abc08318d8a96d294a206eff25))
+* name the slight flutter at 60 frames a second in the release notes ([#3715](https://github.com/LedFx/LedFx/issues/3715)) ([92d3793](https://github.com/LedFx/LedFx/commit/92d37934c0206eec92690baddf84563dc5b287fa))
+* say how to open the app when a Mac refuses it ([#3712](https://github.com/LedFx/LedFx/issues/3712)) ([1fa3144](https://github.com/LedFx/LedFx/commit/1fa31445a8b6665bc187e77b968b6eb6ecdd5e2f))
+* what Home Assistant shows of a new Blender ([#3733](https://github.com/LedFx/LedFx/issues/3733)) ([58ece3f](https://github.com/LedFx/LedFx/commit/58ece3fe1c500f173202728b5b1f62e681972579))
+
+
+### Miscellaneous Chores
+
+* main goes on to 3.1 ([bd191d5](https://github.com/LedFx/LedFx/commit/bd191d5c3744322ed62d3039323cb391a7d9805f))
+
 ## [2.2.1](https://github.com/LedFx/LedFx/compare/v2.2.0...v2.2.1) (2026-10-04)
 
 ### Bug Fixes
